@@ -878,7 +878,7 @@ pdfIn.addEventListener('change',e=>{const f=e.target.files[0];if(f)loadPDF(f);})
 async function loadPDF(file){
   setStatus(`Loading: ${file.name}...`);stopPDF();pdfSentences=[];
   try{
-    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;
     let text='';
     for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);const tc=await pg.getTextContent();text+=(tc.items.map(i=>i.str).join(' '))+'\n\n';setStatus(`Extracting p${p}/${pdf.numPages}...`);}
     pdfSentences=(text.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[text]).map(s=>s.trim()).filter(s=>s.length>3);
@@ -1878,7 +1878,7 @@ pdfIn.addEventListener('change',e=>{const f=e.target.files[0];if(f)loadPDF(f);})
 async function loadPDF(file){
   setStatus(`Loading: ${file.name}...`);stopPDF();pdfSentences=[];
   try{
-    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;
     let text='';
     for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);const tc=await pg.getTextContent();text+=(tc.items.map(i=>i.str).join(' '))+'\n\n';setStatus(`Extracting p${p}/${pdf.numPages}...`);}
     pdfSentences=(text.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[text]).map(s=>s.trim()).filter(s=>s.length>3);
